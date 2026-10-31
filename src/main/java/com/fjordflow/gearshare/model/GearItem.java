@@ -14,6 +14,9 @@ public class GearItem {
         this.condition = condition;
         this.available = available;
     }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getCategory() {return category;}
     public void setCategory(String category) {this.category = category;}
