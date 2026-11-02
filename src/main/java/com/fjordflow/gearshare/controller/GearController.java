@@ -1,6 +1,8 @@
 package com.fjordflow.gearshare.controller;
 
 
+import com.fjordflow.gearshare.dto.GearItemRequest;
+import com.fjordflow.gearshare.dto.GearItemResponse;
 import com.fjordflow.gearshare.model.GearItem;
 import com.fjordflow.gearshare.service.GearService;
 import jdk.jfr.Label;
@@ -29,13 +31,13 @@ public class GearController {
 
     // GET /api/gear
     @GetMapping
-    public List<GearItem> getAll(){
+    public List<GearItemResponse> getAll(){
         return gearService.findAll();
     }
 
     // GET /api/gear/{id}
     @GetMapping("/{id}")
-    public ResponseEntity<GearItem> getById(@PathVariable Long id){
+    public ResponseEntity<GearItemResponse> getById(@PathVariable Long id){
         return gearService.findById(id)
                 .map(ResponseEntity :: ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -43,14 +45,14 @@ public class GearController {
 
     //POST /api/gear
     @PostMapping
-    public ResponseEntity<GearItem> create(@RequestBody GearItem gearItem){
-        GearItem saved = gearService.create(gearItem);
+    public ResponseEntity<GearItemResponse> create(@RequestBody GearItemRequest request){
+        GearItemResponse saved = gearService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
     //PUT /api/gear/{id}
     @PutMapping("/{id}")
-    public ResponseEntity<GearItem> update(@PathVariable Long id, @RequestBody GearItem gearItem){
-        return gearService.update(id, gearItem)
+    public ResponseEntity<GearItemResponse> update(@PathVariable Long id, @RequestBody GearItemRequest request){
+        return gearService.update(id, request)
                 .map(ResponseEntity :: ok)
                 .orElse(ResponseEntity.notFound().build());
 
