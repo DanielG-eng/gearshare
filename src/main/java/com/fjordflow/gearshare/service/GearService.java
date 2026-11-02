@@ -1,6 +1,7 @@
 package com.fjordflow.gearshare.service;
 
 
+import com.fjordflow.gearshare.dto.GearItemResponse;
 import com.fjordflow.gearshare.model.GearItem;
 import org.springframework.stereotype.Service;
 
@@ -41,5 +42,9 @@ public class GearService {
     public boolean delete(Long id){
         GearItem removed = gearItems.remove(id);
         return removed != null;
+    }
+
+    private GearItemResponse toResponse(GearItem gearItem){
+        return new GearItemResponse(gearItem.getId(), gearItem.getName(), gearItem.getCategory(),gearItem.getCondition(),gearItem.isAvailable());
     }
 }

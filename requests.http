@@ -1,0 +1,36 @@
+
+
+
+### Create a tent
+POST http://localhost:8080/api/gear
+Content-Type: application/json
+
+{
+  "name": "2-person tent",
+  "category": "TENT",
+  "condition": "GOOD",
+  "available": true
+}
+
+### Get all gear
+GET http://localhost:8080/api/gear
+
+### Get item 1
+GET http://localhost:8080/api/gear/1
+
+### Get a missing item
+GET http://localhost:8080/api/gear/99
+
+### Update item 1
+PUT http://localhost:8080/api/gear/1
+Content-Type: application/json
+
+{
+  "name": "2-person tent",
+  "category": "TENT",
+  "condition": "WORN",
+  "available": false
+}
+
+### Delete item 1
+DELETE http://localhost:8080/api/gear/1

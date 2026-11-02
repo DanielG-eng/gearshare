@@ -2,24 +2,28 @@ package com.fjordflow.gearshare.model;
 
 public class GearItem {
     private Long id;
-    private String category;
+    private String name;
+    private Category category;
     private Condition condition;
     private boolean available;
 
     public GearItem(){}
 
-    public GearItem(Long id, String category, Condition condition, boolean available){
+    public GearItem(Long id, String name, Category category, Condition condition, boolean available){
         this.id = id;
+        this.name = name;
         this.category = category;
         this.condition = condition;
         this.available = available;
     }
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public String getCategory() {return category;}
-    public void setCategory(String category) {this.category = category;}
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public Category getCategory() {return category;}
+    public void setCategory(Category category) {this.category = category;}
 
     public Condition getCondition(){return condition;}
     public void setCondition(Condition condition){this.condition = condition;}

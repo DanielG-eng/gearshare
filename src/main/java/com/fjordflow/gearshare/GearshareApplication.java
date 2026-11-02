@@ -9,8 +9,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class GearshareApplication {
 
 	public static void main(String[] args) {
-		GearItem g = new GearItem(1L, "Swimming", Condition.GOOD, false);
-		g.setAvailable(true);
-		System.out.println(g);
+//		GearItem g = new GearItem(1L, "Swimming", Condition.GOOD, false);
+//		g.setAvailable(true);
+//		System.out.println(g);
+		SpringApplication.run(GearshareApplication.class, args);
 	}
 }
