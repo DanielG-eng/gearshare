@@ -5,6 +5,7 @@ import com.fjordflow.gearshare.dto.GearItemRequest;
 import com.fjordflow.gearshare.dto.GearItemResponse;
 import com.fjordflow.gearshare.model.GearItem;
 import com.fjordflow.gearshare.service.GearService;
+import jakarta.validation.Valid;
 import jdk.jfr.Label;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,13 +46,13 @@ public class GearController {
 
     //POST /api/gear
     @PostMapping
-    public ResponseEntity<GearItemResponse> create(@RequestBody GearItemRequest request){
+    public ResponseEntity<GearItemResponse> create(@Valid @RequestBody GearItemRequest request){
         GearItemResponse saved = gearService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
     //PUT /api/gear/{id}
     @PutMapping("/{id}")
-    public ResponseEntity<GearItemResponse> update(@PathVariable Long id, @RequestBody GearItemRequest request){
+    public ResponseEntity<GearItemResponse> update(@Valid @PathVariable Long id, @RequestBody GearItemRequest request){
         return gearService.update(id, request)
                 .map(ResponseEntity :: ok)
                 .orElse(ResponseEntity.notFound().build());
