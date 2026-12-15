@@ -52,7 +52,7 @@ public class GearController {
     }
     //PUT /api/gear/{id}
     @PutMapping("/{id}")
-    public ResponseEntity<GearItemResponse> update(@Valid @PathVariable Long id, @RequestBody GearItemRequest request){
+    public ResponseEntity<GearItemResponse> update(@PathVariable Long id, @Valid @RequestBody GearItemRequest request){
         return gearService.update(id, request)
                 .map(ResponseEntity :: ok)
                 .orElse(ResponseEntity.notFound().build());
